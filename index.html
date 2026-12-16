@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maktab Bufeti - BSB Loyiha</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .bufet-container {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 550px;
+        }
+        .yuqori-qism {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin: 0;
+        }
+        .soat-quti {
+            font-size: 16px;
+            font-weight: bold;
+            color: #27ae60;
+            background-color: #eafaf1;
+            padding: 6px 12px;
+            border-radius: 6px;
+        }
+        .mahsulot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .mahsulot-info {
+            width: 40%;
+        }
+        .nomi {
+            font-weight: bold;
+            font-size: 16px;
+            color: #333;
+            display: block;
+        }
+        .narxi {
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        .boshqaruv {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .boshqaruv button {
+            width: 32px;
+            height: 32px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background-color: #95a5a6;
+            color: white;
+            transition: background 0.2s;
+        }
+        .boshqaruv button:hover {
+            background-color: #7f8c8d;
+        }
+        .soni {
+            font-size: 16px;
+            font-weight: bold;
+            min-width: 25px;
+            text-align: center;
+        }
+        .umumiy-narx {
+            width: 25%;
+            text-align: right;
+            font-weight: bold;
+            color: #27ae60;
+            font-size: 16px;
+        }
+        .jami-qism {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 2px solid #2c3e50;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        #umumiy-hisob {
+            color: #27ae60;
+        }
+        .chegirma-xabar {
+            text-align: right;
+            font-size: 14px;
+            color: #e67e22;
+            font-weight: bold;
+            margin-top: 6px;
+            min-height: 18px;
+        }
+        .buyurtma-btn {
+            width: 100%;
+            margin-top: 15px;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            background-color: #3498db;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .buyurtma-btn:hover {
+            background-color: #2980b9;
+        }
+        .modal-fon {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-oyna {
+            background-color: #ffffff;
+            padding: 25px;
+            border-radius: 12px;
+            width: 380px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+        .modal-oyna h3 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+        .chek-royxat {
+            text-align: left;
+            margin: 15px 0;
+            padding: 12px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+        .yopish-btn {
+            padding: 10px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            color: white;
+            background-color: #27ae60;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .yopish-btn:hover {
+            background-color: #219150;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bufet-container">
+    <div class="yuqori-qism">
+        <h2>Mahsulotlar</h2>
+        <div class="soat-quti">Soat : <span id="soat">00:00:00</span></div>
+    </div>
+
+    <div class="mahsulot">
+        <div class="mahsulot-info">
+            <span class="nomi">Somsa</span>
+            <span class="narxi">8 000 so‘m</span>
+        </div>
+        <div class="boshqaruv">
+            <button onclick="ozgartir(0, -1)">-</button>
+            <span class="soni" id="soni-0">0</span>
+            <button onclick="ozgartir(0, 1)">+</button>
+        </div>
+        <div class="umumiy-narx" id="jami-0">0 so‘m</div>
+    </div>
+
+    <div class="mahsulot">
+        <div class="mahsulot-info">
+            <span class="nomi">Choy</span>
+            <span class="narxi">3 000 so‘m</span>
+        </div>
+        <div class="boshqaruv">
+            <button onclick="ozgartir(1, -1)">-</button>
+            <span class="soni" id="soni-1">0</span>
+            <button onclick="ozgartir(1, 1)">+</button>
+        </div>
+        <div class="umumiy-narx" id="jami-1">0 so‘m</div>
+    </div>
+
+    <div class="mahsulot">
+        <div class="mahsulot-info">
+            <span class="nomi">Shashlik</span>
+            <span class="narxi">18 000 so‘m</span>
+        </div>
+        <div class="boshqaruv">
+            <button onclick="ozgartir(2, -1)">-</button>
+            <span class="soni" id="soni-2">0</span>
+            <button onclick="ozgartir(2, 1)">+</button>
+        </div>
+        <div class="umumiy-narx" id="jami-2">0 so‘m</div>
+    </div>
+
+    <div class="mahsulot">
+        <div class="mahsulot-info">
+            <span class="nomi">Salat</span>
+            <span class="narxi">7 000 so‘m</span>
+        </div>
+        <div class="boshqaruv">
+            <button onclick="ozgartir(3, -1)">-</button>
+            <span class="soni" id="soni-3">0</span>
+            <button onclick="ozgartir(3, 1)">+</button>
+        </div>
+        <div class="umumiy-narx" id="jami-3">0 so‘m</div>
+    </div>
+
+    <div class="jami-qism">
+        <span>Jami to‘lov:</span>
+        <span id="umumiy-hisob">0 so‘m</span>
+    </div>
+    <div class="chegirma-xabar" id="chegirma-matn"></div>
+
+    <button class="buyurtma-btn" onclick="modalniOch()">Buyurtma berish</button>
+</div>
+
+<div class="modal-fon" id="buyurtma-modal">
+    <div class="modal-oyna">
+        <h3>Buyurtma cheki</h3>
+        <div class="chek-royxat" id="chek-tafsilot"></div>
+        <button class="yopish-btn" onclick="modalniYop()">Tasdiqlash</button>
+    </div>
+</div>
+
+<script>
+    const nomlar = new Array("Somsa", "Choy", "Shashlik", "Salat");
+    const narxlar = new Array(8000, 3000, 18000, 7000);
+    const sonlar = new Array(0, 0, 0, 0);
+
+    function soatniYangila() {
+        const hozir = new Date();
+        const soat = String(hozir.getHours()).padStart(2, '0');
+        const daqiqa = String(hozir.getMinutes()).padStart(2, '0');
+        const soniya = String(hozir.getSeconds()).padStart(2, '0');
+        document.getElementById("soat").innerText = soat + ":" + daqiqa + ":" + soniya;
+    }
+
+    setInterval(soatniYangila, 1000);
+    soatniYangila();
+
+    function ozgartir(indeks, qiymat) {
+        if (sonlar[indeks] + qiymat < 0) {
+            return;
+        }
+
+        sonlar[indeks] += qiymat;
+
+        const mahsulotJami = sonlar[indeks] * narxlar[indeks];
+
+        document.getElementById("soni-" + indeks).innerText = sonlar[indeks];
+        document.getElementById("jami-" + indeks).innerText = mahsulotJami.toLocaleString('uz-UZ') + " so‘m";
+
+        umumiyHisobla();
+    }
+
+    function umumiyHisobla() {
+        let jamiSumma = 0;
+        for (let i = 0; i < narxlar.length; i++) {
+            jamiSumma += sonlar[i] * narxlar[i];
+        }
+
+        const chegirmaMatn = document.getElementById("chegirma-matn");
+
+        if (jamiSumma > 50000) {
+            const chegirma = jamiSumma * 0.10;
+            const yakuniySumma = jamiSumma - chegirma;
+            document.getElementById("umumiy-hisob").innerText = yakuniySumma.toLocaleString('uz-UZ') + " so‘m";
+            chegirmaMatn.innerText = "10% chegirma qo‘llanildi (-" + chegirma.toLocaleString('uz-UZ') + " so‘m)";
+        } else {
+            document.getElementById("umumiy-hisob").innerText = jamiSumma.toLocaleString('uz-UZ') + " so‘m";
+            chegirmaMatn.innerText = "";
+        }
+    }
+
+    function modalniOch() {
+        let matn = "";
+        let jami = 0;
+
+        for (let i = 0; i < nomlar.length; i++) {
+            if (sonlar[i] > 0) {
+                const summa = sonlar[i] * narxlar[i];
+                jami += summa;
+                matn += "<div>" + nomlar[i] + " (" + sonlar[i] + " ta) — <b>" + summa.toLocaleString('uz-UZ') + " so‘m</b></div>";
+            }
+        }
+
+        if (jami === 0) {
+            alert("Iltimos, kamida bitta mahsulot tanlang!");
+            return;
+        }
+
+        const vaqt = document.getElementById("soat").innerText;
+        matn += "<hr style='border:none; border-top:1px solid #ddd; margin:8px 0;'>";
+        matn += "<div>Buyurtma vaqti: <b>" + vaqt + "</b></div>";
+
+        if (jami > 50000) {
+            const chegirma = jami * 0.10;
+            const yakuniy = jami - chegirma;
+            matn += "<div>Chegirma (10%): <b>-" + chegirma.toLocaleString('uz-UZ') + " so‘m</b></div>";
+            matn += "<div>Jami to‘lov: <b>" + yakuniy.toLocaleString('uz-UZ') + " so‘m</b></div>";
+        } else {
+            matn += "<div>Jami to‘lov: <b>" + jami.toLocaleString('uz-UZ') + " so‘m</b></div>";
+        }
+
+        document.getElementById("chek-tafsilot").innerHTML = matn;
+        document.getElementById("buyurtma-modal").style.display = "flex";
+    }
+
+    function modalniYop() {
+        document.getElementById("buyurtma-modal").style.display = "none";
+        
+        // Buyurtmadan keyin barcha sonlarni 0 ga qaytarish
+        for (let i = 0; i < sonlar.length; i++) {
+            sonlar[i] = 0;
+            document.getElementById("soni-" + i).innerText = "0";
+            document.getElementById("jami-" + i).innerText = "0 so‘m";
+        }
+        umumiyHisobla();
+    }
+</script>
+</body>
+</html>
